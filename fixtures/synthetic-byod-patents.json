@@ -1,0 +1,29 @@
+[
+  {
+    "pubNo": "CN99990001A",
+    "title": "一种基于多级热管散热的固态电池模组（合成样例）",
+    "assignee": "合成测试科技公司",
+    "legalStatus": "实质审查中",
+    "filingDate": "2024-03-15",
+    "independentClaim": "一种固态电池模组，其特征在于包括：相变均热板、微通道液冷底座以及双冗余温度传感器阵列。",
+    "examinerCitations": ["X: CN99980011A", "Y: US99980022B2"]
+  },
+  {
+    "pubNo": "CN99990002U",
+    "title": "便携式电池模组快拆卡扣结构（合成样例）",
+    "assignee": "合成测试装备厂",
+    "legalStatus": "有效",
+    "filingDate": "2023-08-01",
+    "independentClaim": "一种快拆卡扣结构，包括弹性锁舌与限位滑槽。",
+    "examinerCitations": []
+  },
+  {
+    "pubNo": "CN99990003S",
+    "title": "固态电池模组外壳外观设计（合成样例）",
+    "assignee": "合成测试设计所",
+    "legalStatus": "有效",
+    "filingDate": "2025-01-10",
+    "independentClaim": "",
+    "examinerCitations": []
+  }
+]
