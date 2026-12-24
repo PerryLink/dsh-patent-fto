@@ -1,2 +1,4 @@
-plugins:
-  dsh-patent-fto: {}
+- insert:
+    - id: dsh-patent-fto
+      name: dsh-patent-fto
+      config: {}
