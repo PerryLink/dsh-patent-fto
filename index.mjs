@@ -26,6 +26,10 @@ export function makePatentFtoPreflightTool() {
       confidentialityReviewCleared: { type: 'boolean', required: false, description: 'Whether CNIPA confidentiality review has already been cleared.' },
       requestedMode: { type: 'string', required: false, description: 'offline-byod (default) or external-ops.' },
     },
+    output: {
+      schema: { type: 'object', additionalProperties: true },
+      render: (_args, value) => [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value ?? null) }],
+    },
     async execute(args) {
       return checkPreflightConfidentialityGate(args ?? {})
     },
@@ -42,6 +46,10 @@ export function makePatentFtoAnalyzeByodTool() {
       patents: { type: 'json', required: false, description: 'Array of BYOD patent records.' },
       csvText: { type: 'string', required: false, description: 'Optional raw CSV exported from PatSnap/IncoPat/Espacenet.' },
       productLaunchDate: { type: 'string', required: false, description: 'Optional planned product launch date (YYYY-MM-DD).' },
+    },
+    output: {
+      schema: { type: 'object', additionalProperties: true },
+      render: (_args, value) => [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value ?? null) }],
     },
     async execute(args) {
       const req = args ?? {}
