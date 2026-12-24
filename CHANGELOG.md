@@ -5,6 +5,7 @@
 ## 0.1.1 - 2026-12-24
 
 - Compatibility: align with DeepSeek Harness 0.4.0-alpha.1 (`dsh-v0.4.0-alpha.1`); refresh devDependencies/toolchain pins, append-only peer/engines clauses, and the five-language README verification stamps.
+- Fix: drop `required: false` from optional tool parameters so the 0.4.0-alpha.1 JSON-Schema compiler accepts both tool definitions.
 
 ## 0.1.0 (2026-12-23)
 

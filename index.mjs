@@ -23,8 +23,8 @@ export function makePatentFtoPreflightTool() {
       'Run a pre-flight PRC Patent Law Art. 19 / Art. 78 confidentiality review gate before choosing between offline BYOD mode and any external patent lookup.',
     parameters: {
       isUnfiledCnInvention: { type: 'boolean', required: true, description: 'Whether the invention was made in China and has not yet been filed with CNIPA.' },
-      confidentialityReviewCleared: { type: 'boolean', required: false, description: 'Whether CNIPA confidentiality review has already been cleared.' },
-      requestedMode: { type: 'string', required: false, description: 'offline-byod (default) or external-ops.' },
+      confidentialityReviewCleared: { type: 'boolean', description: 'Whether CNIPA confidentiality review has already been cleared.' },
+      requestedMode: { type: 'string', description: 'offline-byod (default) or external-ops.' },
     },
     output: {
       schema: { type: 'object', additionalProperties: true },
@@ -43,9 +43,9 @@ export function makePatentFtoAnalyzeByodTool() {
       'Analyze an offline BYOD patent batch (JSON records or PatSnap/IncoPat/Espacenet CSV) against product technical features and output a Preliminary Technical Feature Comparison Matrix (non-legal-opinion) with CN 3-type routing, literal vs DOE risk, estoppel/prior-user checklists, and X/Y citation snowballing.',
     parameters: {
       technicalFeatures: { type: 'json', required: true, description: 'Array of core technical feature strings from the user design.' },
-      patents: { type: 'json', required: false, description: 'Array of BYOD patent records.' },
-      csvText: { type: 'string', required: false, description: 'Optional raw CSV exported from PatSnap/IncoPat/Espacenet.' },
-      productLaunchDate: { type: 'string', required: false, description: 'Optional planned product launch date (YYYY-MM-DD).' },
+      patents: { type: 'json', description: 'Array of BYOD patent records.' },
+      csvText: { type: 'string', description: 'Optional raw CSV exported from PatSnap/IncoPat/Espacenet.' },
+      productLaunchDate: { type: 'string', description: 'Optional planned product launch date (YYYY-MM-DD).' },
     },
     output: {
       schema: { type: 'object', additionalProperties: true },
