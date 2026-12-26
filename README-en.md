@@ -32,6 +32,8 @@ node scripts/verify-offline.mjs
 node --test "test/*.test.mjs"
 ```
 
+Try a first prompt in chat: `Run patent_fto_preflight_check to verify confidentiality review status, then run patent_fto_analyze_byod on ./patents.csv to build a preliminary feature comparison matrix`.
+
 ## Core Capabilities
 
 - **Art. 19/78 Pre-Flight Confidentiality Gate (`patent_fto_preflight_check`)**: Hard-blocks external lookup requests for unfiled CN inventions lacking confidentiality review clearance.

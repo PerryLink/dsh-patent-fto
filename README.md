@@ -40,6 +40,8 @@ node scripts/verify-offline.mjs
 node --test "test/*.test.mjs"
 ```
 
+安装后在对话中直接试一句：`先用 patent_fto_preflight_check 确认保密审查状态，再用 patent_fto_analyze_byod 对本地导出的 patents.csv 做初步技术特征比对矩阵`。
+
 ## 核心能力
 
 - **《专利法》第 19/78 条前置保密审查门禁（`patent_fto_preflight_check`）**：对尚未向国知局提交申请且未通过保密审查的中国境内发明/实用新型，强制拦截外部联网模式并引导留在离线 BYOD 模式。
