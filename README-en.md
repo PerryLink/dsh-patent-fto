@@ -4,7 +4,7 @@
 *Offline-first BYOD Patent and FTO preliminary technical feature comparison matrix, CN 3-type patent routing, Art. 19 confidentiality gate, and examiner X/Y citation snowballing for DeepSeek Harness.*
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek · [简体中文](README.md) | English
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek · [简体中文](README.md) | English
 <!-- /automd:compat -->
 
 > **Legal & Confidentiality Boundary**: Defaults to `network:none` and outputs a **Preliminary Technical Feature Comparison Matrix (Non-Legal-Opinion)** strictly from user-supplied offline patent batches (BYOD). It is **never a formal FTO legal opinion**. For unfiled inventions made in China, transmitting technical disclosures to external/overseas APIs before CNIPA confidentiality clearance risks violating PRC Patent Law Art. 19 & Art. 78.
@@ -69,7 +69,7 @@ Zero-config in default offline BYOD mode. See [docs/configuration.md](docs/confi
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`.
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`.
 - **Node.js**: `>=24.9.0 <25`.
 - **Pure ESM**: Zero runtime dependencies; Linux, macOS, and Windows.
 

@@ -81,7 +81,9 @@
     "fto",
     "prior-art",
     "compliance",
-    "offline"
+    "offline",
+    "dsh",
+    "perrylink"
   ],
   "engines": {
     "node": ">=24.9.0 <25",

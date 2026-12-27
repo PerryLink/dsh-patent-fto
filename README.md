@@ -1,10 +1,14 @@
 # dsh-patent-fto
 
+[![npm version](https://img.shields.io/npm/v/dsh-patent-fto?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-patent-fto)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-patent-fto?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-patent-fto?ref=badge)
+
 **离线优先 BYOD 专利与 FTO 初步比对助手——技术方案不出本机，先过保密审查门禁，再出特征比对矩阵与引文线索。**
 *Offline-first BYOD Patent and FTO preliminary technical feature comparison matrix, CN 3-type patent routing, Art. 19 confidentiality gate, and examiner X/Y citation snowballing for DeepSeek Harness.*
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
 <!-- /automd:compat -->
 
 > **法律与保密边界声明**：本插件默认 `network:none`，仅基于用户自带的离线专利导出批次（BYOD）生成**《初步技术特征比对矩阵（非正式法律意见）》**，**绝不构成正式 FTO（自由实施）法律意见或侵权鉴定结论**；在中国境内完成的未提交申请发明或实用新型，在通过国家知识产权局保密审查前，**严禁**将完整技术方案发送至境外或外部联网检索服务（《专利法》第 19 条、第 78 条）。
@@ -12,6 +16,11 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插
 ```sh
 dsh plugin --profile web add dsh-patent-fto
 ```
+
+
+### 装完后第一句试试
+
+> 使用 dsh-patent-fto 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 简介
 
@@ -41,6 +50,11 @@ node --test "test/*.test.mjs"
 ```
 
 安装后在对话中直接试一句：`先用 patent_fto_preflight_check 确认保密审查状态，再用 patent_fto_analyze_byod 对本地导出的 patents.csv 做初步技术特征比对矩阵`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -77,7 +91,7 @@ node --test "test/*.test.mjs"
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`。
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`。
 - **Node.js**：`>=24.9.0 <25`。
 - **Cordis**：`@deepseek-ai/cordis ^4.0.5 || ~4.2.0-alpha.3`。
 - **纯 ESM**：零运行时外部依赖，支持 Linux、macOS 与 Windows。
