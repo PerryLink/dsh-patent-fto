@@ -8,7 +8,7 @@
 *Offline-first BYOD Patent and FTO preliminary technical feature comparison matrix, CN 3-type patent routing, Art. 19 confidentiality gate, and examiner X/Y citation snowballing for DeepSeek Harness.*
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
 <!-- /automd:compat -->
 
 > **法律与保密边界声明**：本插件默认 `network:none`，仅基于用户自带的离线专利导出批次（BYOD）生成**《初步技术特征比对矩阵（非正式法律意见）》**，**绝不构成正式 FTO（自由实施）法律意见或侵权鉴定结论**；在中国境内完成的未提交申请发明或实用新型，在通过国家知识产权局保密审查前，**严禁**将完整技术方案发送至境外或外部联网检索服务（《专利法》第 19 条、第 78 条）。
@@ -92,7 +92,7 @@ node --test "test/*.test.mjs"
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`。
-- **Node.js**：`>=24.9.0 <25`。
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`。
 - **Cordis**：`@deepseek-ai/cordis ^4.0.5 || ~4.2.0-alpha.3`。
 - **纯 ESM**：零运行时外部依赖，支持 Linux、macOS 与 Windows。
 
