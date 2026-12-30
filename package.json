@@ -1,6 +1,6 @@
 {
   "name": "dsh-patent-fto",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline-first BYOD Patent and FTO preliminary technical feature comparison matrix, CN 3-type patent routing, Art. 19 confidentiality gate, and examiner X/Y citation snowballing for DeepSeek Harness.",
   "author": "PerryLink",
   "license": "Apache-2.0",
