@@ -16,11 +16,8 @@ import {
 export const name = 'patent-fto'
 export const inject = ['tools']
 
-function mergeSignals(fiberSignal, execSignal) {
-  const signals = [fiberSignal, execSignal].filter(Boolean)
-  if (signals.length === 0) return undefined
-  if (signals.length === 1) return signals[0]
-  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+function isAborted(fiberSignal, execSignal) {
+  return Boolean(fiberSignal?.aborted || execSignal?.aborted)
 }
 
 export function makePatentFtoPreflightTool(fiberSignal) {
@@ -35,12 +32,22 @@ export function makePatentFtoPreflightTool(fiberSignal) {
       requestedMode: { type: 'string', description: 'offline-byod (default) or external-ops.' },
     },
     output: {
-      schema: { type: 'object', additionalProperties: true },
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          ok: { type: 'boolean' },
+          error: { type: 'string' },
+          allowed: { type: 'boolean' },
+          recommendedMode: { type: 'string' },
+          code: { type: 'string' },
+          message: { type: 'string' },
+        },
+      },
       render: (_args, value) => [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value ?? null) }],
     },
     async execute(args, exec) {
-      const signal = mergeSignals(fiberSignal, exec?.signal)
-      if (signal?.aborted) return { ok: false, error: 'patent_fto_preflight_check aborted' }
+      if (isAborted(fiberSignal, exec?.signal)) return { ok: false, error: 'patent_fto_preflight_check aborted' }
       return checkPreflightConfidentialityGate(args ?? {})
     },
   })
@@ -50,7 +57,7 @@ export function makePatentFtoAnalyzeByodTool(fiberSignal) {
   return defineTool({
     name: 'patent_fto_analyze_byod',
     description:
-      'Analyze an offline BYOD patent batch (JSON records or PatSnap/IncoPat/Espacenet CSV) against product technical features and output a Preliminary Technical Feature Comparison Matrix (non-legal-opinion) with CN 3-type routing, literal vs DOE risk, estoppel/prior-user checklists, and X/Y citation snowballing.',
+      'Analyze an offline BYOD patent batch (JSON records or PatSnap/IncoPat/Espacenet CSV) against product technical features and output a Preliminary Technical Feature Comparison Matrix…',
     isConcurrencySafe: () => true,
     parameters: {
       technicalFeatures: { type: 'json', required: true, description: 'Array of core technical feature strings from the user design.' },
@@ -59,12 +66,78 @@ export function makePatentFtoAnalyzeByodTool(fiberSignal) {
       productLaunchDate: { type: 'string', description: 'Optional planned product launch date (YYYY-MM-DD).' },
     },
     output: {
-      schema: { type: 'object', additionalProperties: true },
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          ok: { type: 'boolean' },
+          error: { type: 'string' },
+          result: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              title: { type: 'string' },
+              disclaimer: { type: 'string' },
+              mode: { type: 'string' },
+              evaluatedPatentCount: { type: 'number' },
+              highRiskCount: { type: 'number' },
+              citationSnowball: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    sourcePubNo: { type: 'string' },
+                    category: { type: 'string' },
+                    citedDoc: { type: 'string' },
+                  },
+                },
+              },
+              items: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    pubNo: { type: 'string' },
+                    title: { type: 'string' },
+                    assignee: { type: 'string' },
+                    legalStatus: { type: 'string' },
+                    filingDate: { type: 'string' },
+                    patentType: { type: 'string' },
+                    statutoryTermYears: { type: 'number' },
+                    requiresEvaluationReport: { type: 'boolean' },
+                    visualOnly: { type: 'boolean' },
+                    note: { type: 'string' },
+                    riskLevel: { type: 'string' },
+                    featureComparisons: {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        additionalProperties: false,
+                        properties: {
+                          featureId: { type: 'string' },
+                          featureText: { type: 'string' },
+                          literalMatch: { type: 'string' },
+                          overlapRatio: { type: 'number' },
+                          doeRisk: { type: 'string' },
+                        },
+                      },
+                    },
+                    estoppelChecklist: { type: 'array', items: { type: 'string' } },
+                    priorUserDefenseChecklist: { type: 'array', items: { type: 'string' } },
+                  },
+                },
+              },
+              markdown: { type: 'string' },
+            },
+          },
+        },
+      },
       render: (_args, value) => [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value ?? null) }],
     },
     async execute(args, exec) {
-      const signal = mergeSignals(fiberSignal, exec?.signal)
-      if (signal?.aborted) return { ok: false, error: 'patent_fto_analyze_byod aborted' }
+      if (isAborted(fiberSignal, exec?.signal)) return { ok: false, error: 'patent_fto_analyze_byod aborted' }
       const req = args ?? {}
       const records = Array.isArray(req.patents)
         ? req.patents
@@ -84,7 +157,7 @@ export function makePatentFtoAnalyzeByodTool(fiberSignal) {
 
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (fiberSignal?.aborted) return
+  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
   ctx.effect(() => ctx.tools.register(makePatentFtoPreflightTool(fiberSignal)), 'patent-fto: preflight')
   ctx.effect(() => ctx.tools.register(makePatentFtoAnalyzeByodTool(fiberSignal)), 'patent-fto: analyze_byod')
 }
