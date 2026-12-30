@@ -2,6 +2,7 @@
 
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import {
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
   ART19_CONFIDENTIALITY_WARNING,
   FTO_DISCLAIMER,
   FTO_MATRIX_TITLE,
@@ -157,7 +158,7 @@ export function makePatentFtoAnalyzeByodTool(fiberSignal) {
 
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
+  if (!isFiberLive(ctx)) return
   ctx.effect(() => ctx.tools.register(makePatentFtoPreflightTool(fiberSignal)), 'patent-fto: preflight')
   ctx.effect(() => ctx.tools.register(makePatentFtoAnalyzeByodTool(fiberSignal)), 'patent-fto: analyze_byod')
 }
