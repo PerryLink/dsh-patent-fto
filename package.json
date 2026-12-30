@@ -98,5 +98,8 @@
     "test": "node --test \"test/*.test.mjs\"",
     "verify:offline": "node scripts/verify-offline.mjs",
     "check": "node scripts/verify-offline.mjs && node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@perrylink/dsh-core": "^0.1.0"
   }
 }
