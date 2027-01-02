@@ -1,96 +1,52 @@
+<div align="center">
+
 # dsh-patent-fto
 
-**Offline-first BYOD Patent & FTO assistant — keep inventions local, enforce Art. 19 confidentiality gates, and build preliminary feature matrices.**
-*Offline-first BYOD Patent and FTO preliminary technical feature comparison matrix, CN 3-type patent routing, Art. 19 confidentiality gate, and examiner X/Y citation snowballing for DeepSeek Harness.*
+**Offline-first BYOD Patent & FTO preliminary screening plugin for DSH: Art. 19 confidentiality gate, China 3-type patent routing, technical feature comparison matrix, and examiner X/Y citation snowballing**
 
-<!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek · [简体中文](README.md) | English
-<!-- /automd:compat -->
+> Built for Digital Staff Hub (DSH) `0.3.x / 0.4.x` · Node `^24.22.3 || >=26.13.1` · Cordis ID `dsh-patent-fto`
 
-> **Legal & Confidentiality Boundary**: Defaults to `network:none` and outputs a **Preliminary Technical Feature Comparison Matrix (Non-Legal-Opinion)** strictly from user-supplied offline patent batches (BYOD). It is **never a formal FTO legal opinion**. For unfiled inventions made in China, transmitting technical disclosures to external/overseas APIs before CNIPA confidentiality clearance risks violating PRC Patent Law Art. 19 & Art. 78.
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-```sh
-dsh plugin --profile web add dsh-patent-fto
-```
+</div>
 
-## Overview
+## Key Features
 
-`dsh-patent-fto` is an offline-first patent analysis and preliminary FTO comparison plugin for DeepSeek Harness. Import CSV/JSON batches exported from PatSnap, IncoPat, or Espacenet locally to get CN 3-type patent routing (Invention 20yr / Utility Model 10yr + Art. 66(2) evaluation report prompt / Design 15yr visual-only), literal vs. Doctrine of Equivalents risk flags, prosecution history estoppel & prior-user defense checklists, and examiner `X`/`Y` citation snowballing. An explicit opt-in `dsh-patent-fto/epo-ops` adapter is also provided with a 3.5 GB/week safety cap.
+- **Art. 19 confidentiality review gate**: `patent_fto_preflight_check` checks unfiled CN invention status and clearance, blocking external lookups and routing to `offline-byod` when unapproved.
+- **Offline BYOD patent batch analysis**: `patent_fto_analyze_byod` parses locally exported PatSnap, IncoPat, or Espacenet CSV/JSON batches so disclosures never leave your machine.
+- **CN 3-type routing & feature matrix**: Routes invention, utility model, and design patents into a preliminary literal/equivalence feature comparison matrix with examiner X/Y citation leads.
+- **Optional guarded EPO OPS subpath**: `dsh-patent-fto/epo-ops` enforces `ART19_CONFIDENTIALITY_BLOCK`, a `3.5 GB/week` cap, and sanitized CQL queries.
 
 ## Quick Start
 
-### 1. Install the plugin
+Install the plugin into your DSH profile:
 
-```sh
-dsh plugin --profile web add dsh-patent-fto
+```bash
+dsh plugin --profile <name> add dsh-patent-fto
 ```
 
-### 2. Run the 60-second local verification
+In a DSH session, run `patent_fto_preflight_check` first, then pass your `technicalFeatures` and local patent CSV/JSON data to `patent_fto_analyze_byod`.
 
-```sh
-node scripts/verify-offline.mjs
-node --test "test/*.test.mjs"
-```
+## Tool Reference
 
-Try a first prompt in chat: `Run patent_fto_preflight_check to verify confidentiality review status, then run patent_fto_analyze_byod on ./patents.csv to build a preliminary feature comparison matrix`.
-
-## Core Capabilities
-
-- **Art. 19/78 Pre-Flight Confidentiality Gate (`patent_fto_preflight_check`)**: Hard-blocks external lookup requests for unfiled CN inventions lacking confidentiality review clearance.
-- **CN 3-Type Patent Routing**: Separates Invention (20yr), Utility Model (10yr + mandatory Art. 66(2) evaluation report check), and Design (15yr, `VISUAL_REVIEW_ONLY`).
-- **Preliminary Technical Feature Matrix (`patent_fto_analyze_byod`)**: Parses JSON or PatSnap/IncoPat/Espacenet CSV, scores feature overlap, attaches literal/DOE notes, estoppel/prior-user checklists, and renders Markdown.
-- **Examiner `X`/`Y` Citation Snowballing**: Extracts `X`/`Y` citations for iterative prior-art expansion.
-- **Optional EPO OPS v3.2 Adapter (`dsh-patent-fto/epo-ops`)**: Opt-in subpath with sanitized keyword/IPC CQL builder, Art. 19 gate, and 3.5 GB/week quota guard.
-
-## How It Works
-
-1. Run `patent_fto_preflight_check` to confirm confidentiality review status.
-2. Run `patent_fto_analyze_byod` on local patent exports and technical feature lists to generate the preliminary matrix and `X`/`Y` citation list.
-3. Optionally import `dsh-patent-fto/epo-ops` with an explicit transport when external public lookup is permitted.
-
-## Commands, Tools & UI
-
-| Surface | Kind | Network | Purpose |
-|---|---|---|---|
-| `patent_fto_preflight_check` | Model tool | `network:none` | Enforce PRC Patent Law Art. 19/78 confidentiality gate |
-| `patent_fto_analyze_byod` | Model tool | `network:none` | Build preliminary feature comparison matrix from offline JSON/CSV |
-| `dsh-patent-fto/core` | ESM subpath export | `network:none` | Host-free core library |
-| `dsh-patent-fto/epo-ops` | Opt-in subpath export | Explicit opt-in | EPO OPS v3.2 adapter with Art. 19 gate & 3.5 GB/wk cap |
+| Tool | Boundary | Description |
+| :--- | :--- | :--- |
+| `patent_fto_preflight_check` | Local read-only | Evaluates unfiled CN invention and confidentiality review status to enforce `offline-byod` vs. `external-ops` |
+| `patent_fto_analyze_byod` | Local read-only | Parses local patent JSON or CSV exports to generate preliminary feature matrices and examiner X/Y citation leads |
 
 ## Configuration
 
-Zero-config in default offline BYOD mode. See [docs/configuration.md](docs/configuration.md) for CSV columns, parameters, and EPO OPS adapter options.
+Default BYOD mode is zero-configuration (`config: {}` in `cordis.patch.yml`), requiring no API keys and making zero network calls. See [docs/configuration.md](docs/configuration.md) for tool parameters, supported CSV headers, and optional `dsh-patent-fto/epo-ops` adapter options.
 
-## Security Boundaries, Permissions & Known Limitations
+## Security & Isolation
 
-- **Default Offline (`network:none`)**: Verified on `index.mjs` and `lib/core.mjs` via `scripts/verify-offline.mjs` (static import scan + runtime `net-blackhole.mjs`). See [SECURITY.md](SECURITY.md) and [PRIVACY.md](PRIVACY.md).
-- **No CNIPA Scraping**: Never scrapes CNIPA or `.gov.cn` portals.
-- **Advisory Only**: Token-overlap screening is a preliminary engineering aid, not a substitute for patent counsel.
+- **Default `network:none` & `credentials:none`**: Core BYOD screening runs strictly offline without uploading proprietary technical disclosures.
+- **Mandatory confidentiality gate**: Both preflight checks and the optional `epo-ops` adapter enforce Art. 19 blocking before external requests.
+- **Not legal advice**: Outputs are preliminary internal engineering screening aids only and do **not** constitute a formal FTO legal opinion.
 
-## Compatibility
+## Documentation & License
 
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`.
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`.
-- **Pure ESM**: Zero runtime dependencies; Linux, macOS, and Windows.
-
-## Extensions & Advanced Usage
-
-- Wire `createEpoOpsAdapter({ transport })` from `dsh-patent-fto/epo-ops` directly into `buildPreliminaryFtoMatrix` for quota-capped public patent retrieval.
-
-## FAQ
-
-**Why is offline BYOD the default mode?**
-Sending unfiled invention descriptions to external APIs risks both trade-secret/novelty loss and PRC Patent Law Art. 19 confidentiality review violations.
-
-## Ecosystem & Interoperability
-
-Pairs with `dsh-research-core`, `dsh-doc-anchor`, and `dsh-mask`.
-
-## Development & License
-
-```sh
-node scripts/verify-offline.mjs
-node --test "test/*.test.mjs"
-```
-
-Licensed under [Apache-2.0](LICENSE). See [CHANGELOG.md](CHANGELOG.md).
+- Tool schemas & CSV headers: [docs/configuration.md](docs/configuration.md)
+- Market copy: [docs/MARKET-en.md](docs/MARKET-en.md) · [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- Screenshot storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: [LICENSE](LICENSE)

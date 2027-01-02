@@ -2,6 +2,6 @@
   "meta": {
     "title": "专利与 FTO 助手",
     "description": "离线优先 BYOD 专利与 FTO 初步技术特征比对助手：内置《专利法》第19条保密审查门禁、三类专利分流、字面/等同风险清单与审查员 X/Y 引文滚雪球。",
-    "detail": "README.md"
+    "detail": "docs/MARKET-zh.md"
   }
 }

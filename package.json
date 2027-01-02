@@ -31,7 +31,7 @@
     "fixtures",
     "cordis.patch.yml",
     "README.md",
-    "README-en.md",
+    "README-*.md",
     "docs/*.md",
     "locale/*.json",
     "SECURITY.md",
@@ -97,7 +97,8 @@
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
     "verify:offline": "node scripts/verify-offline.mjs",
-    "check": "node scripts/verify-offline.mjs && node --test \"test/*.test.mjs\""
+    "check:readmes": "node scripts/check-readme-sync.mjs",
+    "check": "node scripts/verify-offline.mjs && node --test \"test/*.test.mjs\" && node scripts/check-readme-sync.mjs"
   },
   "devDependencies": {
     "@perrylink/dsh-core": "^0.1.0"

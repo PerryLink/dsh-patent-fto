@@ -2,6 +2,6 @@
   "meta": {
     "title": "Patent & FTO Assistant",
     "description": "Offline-first BYOD Patent and FTO preliminary technical feature comparison matrix with Art. 19 confidentiality gate, CN 3-type routing, and X/Y citation snowballing.",
-    "detail": "README-en.md"
+    "detail": "docs/MARKET-en.md"
   }
 }
